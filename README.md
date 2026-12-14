@@ -36,5 +36,5 @@ MAKEFUN_OUTPUT_DIR=/output node main.ts
 
 `main.ts` rasterises the scene in code at 2x, box-downsamples to
 1024×1024, and encodes a PNG with `node:zlib`. Deterministic: two runs
-produce byte-identical `entry.png` (85,658 bytes), well under the
+produce byte-identical `entry.png` (86,786 bytes), well under the
 1 MiB gate.

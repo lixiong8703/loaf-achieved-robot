@@ -280,7 +280,7 @@ ellipseRot(476, 760, 9, 19, 42, FLOUR, 0.95); // thumb
 
 // ---- arms raised high, framing the head, hoisting the board ----
 const armL: [number, number][] = [[368, 624], [284, 470], [288, 302]];
-const armR: [number, number][] = [[656, 624], [744, 502], [740, 372]];
+const armR: [number, number][] = [[656, 624], [748, 504], [754, 392]];
 stroke(armL, 62, INK);
 stroke(armR, 62, INK);
 stroke(armL, 48, TEAL);
@@ -324,31 +324,38 @@ splat(630, 528, 16);
 splat(396, 536, 14);
 splat(556, 548, 13, 0.85);
 // ---- the board, tilted: left high, right low, loaf sliding ----
-poly([[252, 244], [788, 322], [782, 360], [246, 282]], INK);
-poly([[258, 247], [782, 323], [777, 352], [252, 276]], WOOD);
-poly([[258, 247], [782, 323], [780, 336], [256, 260]], [202, 148, 88]);
-splat(330, 258, 15, 0.9); // flour dusting on the board
-splat(540, 292, 12, 0.85);
+poly([[252, 238], [788, 342], [782, 380], [246, 276]], INK);
+poly([[258, 241], [782, 343], [777, 372], [252, 270]], WOOD);
+poly([[258, 241], [782, 343], [780, 356], [256, 254]], [202, 148, 88]);
+splat(330, 252, 15, 0.9); // flour dusting on the board
+splat(540, 300, 12, 0.85);
 // hands gripping under the board ends (three finger bumps each)
 circle(288, 292, 34, INK); circle(288, 292, 27, CREAM);
-circle(740, 362, 34, INK); circle(740, 362, 27, CREAM);
+circle(754, 382, 34, INK); circle(754, 382, 27, CREAM);
 for (const dx of [-20, 0, 20]) {
-  circle(288 + dx, 268, 12, CREAM);
-  circle(740 + dx, 338, 12, CREAM);
+  circle(288 + dx, 262, 12, CREAM);
+  circle(754 + dx, 358, 12, CREAM);
 }
 splat(288, 292, 14);
-splat(740, 362, 13);
+splat(754, 382, 13);
 
 // ---- the loaf: golden, lopsided, slid right, end drooping ----
-ellipseRot(536, 200, 214, 92, 8, INK);
-ellipseRot(536, 194, 204, 84, 8, CRUST);
-ellipseRot(488, 162, 146, 54, 8, CRUST_LT, 0.75); // baked top light
-ellipseRot(628, 232, 126, 48, 8, CRUST_DK, 0.5); // underside shade
-// the drooping end, flopping over the board's right edge
-ellipseRot(728, 260, 60, 88, 20, INK);
-ellipseRot(726, 256, 52, 80, 20, CRUST);
-ellipseRot(720, 232, 30, 50, 20, CRUST_LT, 0.65);
-ellipse(748, 336, 27, 18, CRUST_DK, 0.55);
+// One shared silhouette: every ink shape first, then every crust shape,
+// so no outline crosses the junction between loaf body and drooping end
+// (it must read as the same dough flopping over, not a second bun).
+ellipseRot(536, 202, 214, 92, 11, INK); // body outline
+ellipseRot(700, 248, 78, 42, 38, INK); // stretched neck outline
+ellipseRot(734, 294, 52, 100, 14, INK); // drooping end outline (narrower, lower)
+ellipseRot(536, 196, 204, 84, 11, CRUST); // body
+ellipseRot(700, 248, 70, 35, 38, CRUST); // stretched dough neck
+ellipseRot(734, 294, 44, 92, 14, CRUST); // drooping end
+ellipseRot(488, 164, 146, 54, 11, CRUST_LT, 0.75); // baked top light
+ellipseRot(716, 262, 26, 62, 14, CRUST_LT, 0.55); // light down the droop
+ellipseRot(612, 240, 118, 44, 11, CRUST_DK, 0.45); // underside shade
+// fold crease where the dough bends over the board edge + stretch shadow
+stroke([[682, 230], [708, 260], [726, 290]], 11, CRUST_DK, 0.38);
+stroke([[698, 220], [722, 252]], 7, CRUST_DK, 0.25);
+ellipse(742, 372, 24, 16, CRUST_DK, 0.5); // shaded tip
 // scoring slashes opening pale on top
 for (const [x, y] of [[416, 156], [508, 172], [600, 190]] as [number, number][]) {
   ellipseRot(x, y, 42, 13, 32, [250, 226, 178]);
@@ -361,7 +368,7 @@ splat(536, 130, 13, 0.8);
 
 // ---- flour clouds + falling specks + pride sparkles ----
 cloud(300, 238, 40, 0.45);
-cloud(742, 210, 36, 0.4);
+cloud(806, 176, 30, 0.35);
 cloud(512, 128, 30, 0.32);
 cloud(252, 560, 30, 0.35);
 cloud(782, 580, 32, 0.35);
